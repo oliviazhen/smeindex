@@ -33,6 +33,9 @@ def main() -> dict:
 
     from smeindex import stage7_export
     summary["7_export"] = stage7_export.run()
+
+    from smeindex import stage8_site
+    summary["8_site"] = stage8_site.run()
     (C.OUT / "summary.json").write_text(json.dumps(summary, indent=2, default=str))
     return summary
 

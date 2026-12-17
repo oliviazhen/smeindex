@@ -15,7 +15,7 @@ three parts: the calendar, sampling error, and real change.
 - **The effect is large and holds out of sample.** The 3-month change in weekdays explains
   32% of the national Index in sample (HAC t = 11.6) and 30% when each month from 2023 is
   forecast using only earlier months (Diebold-Mariano p = 0.014); 49% from 2023 onwards.
-- **It drives most monthly moves.** Of the variance in published monthly changes, about 74%
+- **It drives most monthly moves.** Of the variance in published monthly changes, 74.5%
   is calendar, about 3% sampling error, and about 22% everything else, including real change.
   Removing the calendar halves the typical monthly move (SD 1.81 to 0.91 points).
 - **It can flip a month's direction.** November 2026: published +1.27 points; calendar-adjusted
@@ -25,6 +25,10 @@ three parts: the calendar, sampling error, and real change.
   0.34 to 0.52 from 2023 onwards.
 - **Sampling error is small nationally**: about +/-0.8 points on a reading and +/-0.65 on a
   monthly change, under stated assumptions.
+
+## Interactive page
+
+**[oliviazhen.github.io/smeindex](https://oliviazhen.github.io/smeindex/)**: the national Index with and without the calendar effect, sampling error bands, month-by-month moves and every segment's latest reading. Built by `run_all.py` into `docs/` and served with GitHub Pages.
 
 ## Charts
 
@@ -56,7 +60,8 @@ python -m pytest           # 8 tests
 | 4 | `stage4_trend.py` | State-space model of the trend observed through the 3-month average (Kalman smoother). **Provisional:** it over-smooths; see below |
 | 5 | `stage5_abs.py` | Correlation at leads and lags with Shift's two ABS comparison series |
 | 6 | `stage6_charts.py` | Charts in `outputs/`, styled to match the Shift SME Index website |
-| 7 | `stage7_export.py` | JSON files for the interactive page |
+| 7 | `stage7_export.py` | JSON data for the interactive page |
+| 8 | `stage8_site.py` | Builds the interactive page in `docs/` from `site/template.html` |
 
 Assumptions Shift does not publish (segment sample sizes, share of businesses within
 +/-2%, design effect from reweighting) are set once in `smeindex/config.py`, marked ASSUMED.

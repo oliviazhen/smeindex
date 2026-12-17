@@ -77,12 +77,12 @@ def chart_decomposition(summary):
     ax.set_xlim(0, 1)
     ax.set_yticks([])
     ax.set_xticks([])
-    # Key under the bar, one entry per part
+    # Key under the bar, one entry per part (shares round half up, like the web page)
     for i, (label, share, colour) in enumerate(parts):
         x = 0.04 + i * 0.31
         fig.patches.append(plt.Rectangle((x, 0.3), 0.012, 0.045, color=colour, transform=fig.transFigure))
         fig.text(x + 0.02, 0.322, label, fontsize=9, color=INK, va="center")
-        fig.text(x + 0.02, 0.235, f"{share:.0%}", fontsize=11, fontweight="bold", color=NAVY, va="center")
+        fig.text(x + 0.02, 0.235, f"{int(share * 100 + 0.5)}%", fontsize=11, fontweight="bold", color=NAVY, va="center")
     _save(fig, "fig2_noise_decomposition.png")
 
 
