@@ -30,11 +30,13 @@ three parts: the calendar, sampling error, and real change.
 
 ![Published and calendar-adjusted Index](outputs/fig1_national_signal.png)
 
-![What drives the month-to-month moves](outputs/fig2_noise_decomposition.png)
+![The calendar drives most monthly moves](outputs/fig2_noise_decomposition.png)
 
-![Correlation with ABS discretionary spending](outputs/fig4_abs_correlation.png)
+![Every segment, latest month](outputs/fig3_segments_latest.png)
 
-The trend line in the first chart comes from the provisional stage 4 model and over-smooths.
+![Removing the calendar tightens the link to ABS spending](outputs/fig4_abs_correlation.png)
+
+Charts use the colours and type of the Shift SME Index website (Poppins is bundled in `assets/fonts` under the SIL Open Font Licence).
 
 ## Run it
 
@@ -53,7 +55,7 @@ python -m pytest           # 8 tests
 | 3 | `stage3_sampling.py` | Sampling error implied by Shift's formula (net balance of growing minus shrinking, 3-month average), with a sensitivity grid |
 | 4 | `stage4_trend.py` | State-space model of the trend observed through the 3-month average (Kalman smoother). **Provisional:** it over-smooths; see below |
 | 5 | `stage5_abs.py` | Correlation at leads and lags with Shift's two ABS comparison series |
-| 6 | `stage6_charts.py` | Charts in `outputs/` |
+| 6 | `stage6_charts.py` | Charts in `outputs/`, styled to match the Shift SME Index website |
 | 7 | `stage7_export.py` | JSON files for the interactive page |
 
 Assumptions Shift does not publish (segment sample sizes, share of businesses within
